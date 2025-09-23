@@ -10,6 +10,7 @@ import Photos
 import SwiftUI
 
 public class VideoTrimmer: ObservableObject {
+    public init(){}
     public func trimVideo(
         sourceURL: URL,
         startTime: Int,
