@@ -60,7 +60,7 @@ public struct VideoTrimmerView: View {
                             .frame(width: totalW - (CGFloat(thumbnails.count) * thumbW))
                     }
                 }
-                .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(hex: "323232"), lineWidth: 3))
+                .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(hex: "323232"), lineWidth: 6))
 
                 // Custom overlay (artık sadece bu var)
                 overlayView()
@@ -80,7 +80,7 @@ public struct VideoTrimmerView: View {
             }
         }
         .frame(height: 60)
-        .background(Color.gray.opacity(0.2))
+        .background(Color(hex: "323232"))
         .cornerRadius(10)
         .padding(.horizontal, 16)
         .onAppear {
@@ -101,7 +101,7 @@ public struct VideoTrimmerView: View {
 
             // Dış çizgi
             RoundedRectangle(cornerRadius: 10)
-                .stroke(Color.yellow, lineWidth: 4)
+                .stroke(Color.yellow, lineWidth: 8)
 
             // Sarı kenar blokları ve oklar - SABİT GENİŞLİKLE
             HStack(spacing: 0) {
