@@ -27,6 +27,16 @@ public struct VideoTrimmerView: View {
     private let handleWidth: CGFloat = 28
     private let minOverlayWidth: CGFloat = 60
 
+    public init(
+        asset: AVAsset,
+        startTime: Binding<Int>,
+        endTime: Binding<Int>,
+    ) {
+        self.asset = asset
+        self._startTime = startTime
+        self._endTime = endTime
+    }
+
     public var body: some View {
         GeometryReader { geo in
             let totalW = geo.size.width
