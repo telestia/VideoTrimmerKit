@@ -24,7 +24,7 @@ public struct VideoTrimmerView: View {
     @State private var viewWidth: CGFloat = 0
 
     // Tutma noktalarının sabit genişliği
-    private let handleWidth: CGFloat = 28
+    private let handleWidth: CGFloat = 24
     private let minOverlayWidth: CGFloat = 60
 
     public init(
@@ -60,6 +60,7 @@ public struct VideoTrimmerView: View {
                             .frame(width: totalW - (CGFloat(thumbnails.count) * thumbW))
                     }
                 }
+                .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(hex: "323232"), lineWidth: 3))
 
                 // Custom overlay (artık sadece bu var)
                 overlayView()
@@ -75,12 +76,12 @@ public struct VideoTrimmerView: View {
             .onChange(of: geo.size) { newSize in
                 // Boyut değiştiğinde overlay'i yeniden ayarla
                 viewWidth = newSize.width
-                configureInitialOverlay(totalWidth: newSize.width)
+//                configureInitialOverlay(totalWidth: newSize.width)
             }
         }
         .frame(height: 60)
         .background(Color.gray.opacity(0.2))
-        .cornerRadius(6)
+        .cornerRadius(10)
         .padding(.horizontal, 16)
         .onAppear {
             generateThumbnails()
@@ -99,7 +100,7 @@ public struct VideoTrimmerView: View {
                 .gesture(overlayDrag())
 
             // Dış çizgi
-            RoundedRectangle(cornerRadius: 6)
+            RoundedRectangle(cornerRadius: 10)
                 .stroke(Color.yellow, lineWidth: 4)
 
             // Sarı kenar blokları ve oklar - SABİT GENİŞLİKLE
@@ -108,8 +109,7 @@ public struct VideoTrimmerView: View {
                     Rectangle()
                         .fill(Color.yellow)
                         .frame(width: handleWidth)
-                    Image(systemName: "chevron.left")
-                        .foregroundColor(.black)
+                    Image("left", bundle: .module)
                 }
                 .contentShape(Rectangle())
                 .gesture(leftHandleDrag())
@@ -120,13 +120,14 @@ public struct VideoTrimmerView: View {
                     Rectangle()
                         .fill(Color.yellow)
                         .frame(width: handleWidth)
-                    Image(systemName: "chevron.right")
-                        .foregroundColor(.black)
+                    Image("right", bundle: .module)
                 }
                 .contentShape(Rectangle())
                 .gesture(rightHandleDrag())
             }
+            .cornerRadius(10)
         }
+        .cornerRadius(10)
     }
 
     // Overlay ortasından sürükleme
@@ -255,4 +256,15 @@ public struct VideoTrimmerView: View {
             }
         }
     }
+}
+
+#Preview {
+    // Apple'ın test videosu
+    let sampleURL = URL(string: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4")!
+
+    VideoTrimmerView(
+        asset: AVAsset(url: sampleURL),
+        startTime: .constant(10),
+        endTime: .constant(60)
+    )
 }
